@@ -35,13 +35,6 @@ spec:
         - name: config-volume
           mountPath: /etc/trino/catalog/iceberg.properties
           subPath: iceberg.properties
-        resources:
-          requests:
-            memory: "512Mi"
-            cpu: "500m"
-          limits:
-            memory: "2Gi"
-            cpu: "2000m"
       volumes:
       - name: config-volume
         configMap:

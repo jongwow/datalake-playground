@@ -26,9 +26,5 @@ spec:
             value: us-east-1
           - name: S3_SIGNATURE_VERSION
             value: s3v4
-        resources:
-          limits:
-            memory: "128Mi"
-            cpu: "500m"
         ports:
         - containerPort: 9999
