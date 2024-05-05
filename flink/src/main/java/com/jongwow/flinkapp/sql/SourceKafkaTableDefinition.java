@@ -8,7 +8,7 @@ public class SourceKafkaTableDefinition {
     private Map<String, String> kafkaConfig = new TreeMap<>();
     private String topic;
     private String valueFormat;
-    private String scanStartupMode;
+    private String scanStartupMode = "";
 
 
     public SourceKafkaTableDefinition(String tableName) {
@@ -41,7 +41,9 @@ public class SourceKafkaTableDefinition {
         sb.append(" ) WITH ( ");
         kafkaConfig.forEach((key, value) -> sb.append("'").append(key).append("' = '").append(value).append("', "));
         sb.append("'topic' = '").append(topic).append("', ");
-        sb.append("'scan.startup.mode' ='").append(scanStartupMode).append("', ");
+        if (!scanStartupMode.isEmpty()) {
+            sb.append("'scan.startup.mode' ='").append(scanStartupMode).append("', ");
+        }
         sb.append("'value.format' = '").append(valueFormat).append("' ");
         sb.append(");");
         return sb.toString();
