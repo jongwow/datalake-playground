@@ -26,6 +26,8 @@ import org.apache.flink.table.api.*;
 import org.apache.flink.table.api.bridge.java.*;
 import org.apache.flink.types.Row;
 
+import java.util.Map;
+
 /**
  * Skeleton for a Flink DataStream Job.
  *

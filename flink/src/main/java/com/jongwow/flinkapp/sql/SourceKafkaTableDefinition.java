@@ -5,6 +5,7 @@ import java.util.*;
 public class SourceKafkaTableDefinition {
     private String tableName;
     private List<String> columns = new ArrayList<>();
+
     private Map<String, String> kafkaConfig = new TreeMap<>();
     private String topic;
     private String valueFormat;
@@ -17,6 +18,9 @@ public class SourceKafkaTableDefinition {
 
     public void addColumn(String columnName, String dataType, String metadata) {
         columns.add("`" + columnName + "` " + dataType + (metadata != null ? " METADATA " + metadata : ""));
+    }
+    public void addColumn(TableColumn tableColumn){
+        columns
     }
 
     public void setKafkaConfig(String key, String value) {

@@ -19,4 +19,3 @@ To run and test your application with an embedded instance of Flink use: 'gradle
 ```shell
 docker build --tag jongwowflinkmyapp:0.1 .
 ```
-
