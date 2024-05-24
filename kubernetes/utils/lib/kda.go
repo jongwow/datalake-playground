@@ -2,11 +2,14 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"flag"
 	"fmt"
 	"os"
 	"os/exec"
 	"strings"
+
+	"github.com/fatih/color"
 )
 
 func main() {
@@ -24,22 +27,12 @@ func runCommand(kubeNamespace string) {
 
 	fmt.Println("Manifest file is " + *manifestFile)
 
-	cmd := exec.Command("kubectl", "diff", "-f", *manifestFile, "-n", kubeNamespace)
-	diffOutput, err := cmd.CombinedOutput()
+	err := runKubectlCommand("diff", *manifestFile, kubeNamespace)
 	if err != nil && !strings.Contains(err.Error(), "exit status 1") {
 		fmt.Printf("Error running kubectl diff: %s\n", err)
 		fmt.Printf(": %s\n", err.Error())
 		return
 	}
-
-	// Check if there's any output from diff
-	if len(diffOutput) == 0 {
-		fmt.Println("No changes detected")
-		return
-	}
-
-	fmt.Println("Changes detected: ")
-	fmt.Println(string(diffOutput))
 
 	reader := bufio.NewReader(os.Stdin)
 	fmt.Printf("Do you want to apply these changes? (y/n): ")
@@ -61,4 +54,27 @@ func runCommand(kubeNamespace string) {
 		fmt.Println("Apply aborted. ")
 	}
 
+}
+
+func runKubectlCommand(command, file, namespace string) error {
+	cmd := exec.Command("kubectl", command, "-f", file, "--namespace", namespace)
+	var out bytes.Buffer
+	cmd.Stdout = &out
+	cmd.Stderr = &out
+	err := cmd.Run()
+	scanner := bufio.NewScanner(&out)
+	for scanner.Scan() {
+		line := scanner.Text()
+		if len(line) > 0 {
+			switch line[0] {
+			case '+':
+				color.New(color.FgGreen).Println(line)
+			case '-':
+				color.New(color.FgRed).Println(line)
+			default:
+				color.New(color.FgWhite).Println(line)
+			}
+		}
+	}
+	return err
 }

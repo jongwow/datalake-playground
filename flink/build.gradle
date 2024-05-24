@@ -61,7 +61,7 @@ dependencies {
     // --------------------------------------------------------------
     implementation "org.apache.flink:flink-streaming-java:${flinkVersion}"
     implementation "org.apache.flink:flink-table-api-java-bridge:${flinkVersion}"
-    implementation "org.apache.flink:flink-clients:${flinkVersion}"
+    implementation "org.apache.flink:flink-clients:${flinkVersion}" // not included
 
     // --------------------------------------------------------------
     // Dependencies that should be part of the shadow jar, e.g.

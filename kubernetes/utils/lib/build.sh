@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # Define the source directory where Go files are located
-SOURCE_DIR="./lib" # Update this path to your source directory
+SOURCE_DIR="." # Update this path to your source directory
 
 # Define the target directory where executables will be placed
-TARGET_DIR="./command" # Update this path to your target directory
+TARGET_DIR="../command" # Update this path to your target directory
 
 # Create the target directory if it doesn't exist
 mkdir -p "$TARGET_DIR"
