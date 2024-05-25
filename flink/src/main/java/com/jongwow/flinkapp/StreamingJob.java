@@ -68,8 +68,8 @@ public class StreamingJob {
         tableApi.addColumn("user_id", "BIGINT", null);
         tableApi.addColumn("item_id", "BIGINT", null);
         tableApi.addColumn("behavior", "STRING", null);
-        tableApi.setScanStartupMode(scanStartupMode);
         tableApi.setTopic("user_behavior");
+        tableApi.setScanStartupMode(scanStartupMode);
         tableApi.setValueFormat("json");
         tableApi.setKafkaConfig("connector", "kafka");
         tableApi.setKafkaConfig("properties.bootstrap.servers", "kafka:9092");
